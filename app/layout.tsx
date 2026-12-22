@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 const introInitScript = `
 (function() {
   try {
-    if (!sessionStorage.getItem('monograph-intro-v2')) {
+    if (!sessionStorage.getItem('monograph-intro-v3')) {
       document.documentElement.setAttribute('data-monograph-intro', 'active');
     }
   } catch (e) {}

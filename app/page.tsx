@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { clientProfile } from '@/data/profile';
+import PortalHero from '@/components/PortalHero';
 import ScrollManifesto from '@/components/ScrollManifesto';
+import ExhibitionPortal from '@/components/ExhibitionPortal';
 import ScrollPhotoDeck from '@/components/ScrollPhotoDeck';
 import WorldsIndex from '@/components/WorldsIndex';
 
@@ -20,16 +21,9 @@ const recognitionItems = [
 export default function MonographHomePage() {
   const [copied, setCopied] = useState(false);
   const [clocks, setClocks] = useState('');
-  const heroRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress: pageScroll } = useScroll();
   const topBarScale = useSpring(pageScroll, { stiffness: 260, damping: 32 });
-
-  const { scrollYProgress: heroScroll } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  });
-  const portraitY = useTransform(heroScroll, [0, 1], [0, -45]);
 
   useEffect(() => {
     const updateClocks = () => {
@@ -73,13 +67,11 @@ export default function MonographHomePage() {
       <motion.div
         aria-hidden="true"
         style={{ scaleX: topBarScale }}
-        className="fixed top-0 left-0 right-0 z-[60] h-[2px] origin-left bg-[#9A6B3E]"
+        className="fixed top-0 left-0 right-0 z-[60] h-[2.5px] origin-left bg-[#9A6B3E]"
       />
 
-      {/* =====================================================================
-          ARCHITECTURAL TOP BAR + LIVE DUAL-CITY CLOCK
-         ===================================================================== */}
-      <header className="sticky top-0 z-50 border-b border-[var(--hairline)] bg-[#F9F8F4]/90 backdrop-blur-md">
+      {/* Architectural Fixed Top Bar + Live Dual-City Clock */}
+      <header className="fixed top-0 left-0 right-0 z-50 border-b border-[var(--hairline)] bg-[#F9F8F4]/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
           <div className="flex items-center gap-4">
             <a
@@ -121,101 +113,10 @@ export default function MonographHomePage() {
       </header>
 
       <main id="top">
-        {/* =====================================================================
-            01. EDITORIAL HERO — MONUMENTAL MODERN WHITE LUXURY SPREAD
-           ===================================================================== */}
-        <section
-          ref={heroRef}
-          className="relative mx-auto max-w-6xl px-5 pt-12 pb-24 sm:px-8 sm:pt-20 sm:pb-32"
-        >
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.26em] text-[#8C8A83]">
-            <span>{clientProfile.editionLabel}</span>
-            <span className="text-[#9A6B3E]">{clientProfile.cities}</span>
-          </div>
+        {/* 01. AWWWARDS FULL-BLEED PORTAL HERO (Split Name Parts -> Portrait Expands 100vw) */}
+        <PortalHero />
 
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-            {/* Left: Bold Modern Pow Introduction */}
-            <div className="lg:col-span-7 space-y-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#9A6B3E]">
-                {clientProfile.headlineRole}
-              </p>
-
-              <h1 className="font-poster text-[clamp(3.8rem,12vw,9.2rem)] leading-[0.86] text-[#141413]">
-                {clientProfile.firstName}
-                <br />
-                <span className="text-[#5E5D58]">{clientProfile.lastName}</span>
-                <span className="text-[#9A6B3E]">.</span>
-              </h1>
-
-              <p className="max-w-xl text-lg sm:text-xl font-medium leading-relaxed text-[#454440]">
-                {clientProfile.heroQuote}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4 pt-3">
-                <a
-                  href="#gallery"
-                  data-cursor="EXPLORE ↓"
-                  className="inline-flex items-center gap-3 rounded-full bg-[#141413] px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#F9F8F4] shadow-[0_14px_34px_rgba(20,20,19,0.18)] transition-all hover:-translate-y-0.5 hover:bg-[#9A6B3E]"
-                >
-                  <span>Enter the Gallery</span>
-                  <span>↓</span>
-                </a>
-                <a
-                  href="#connect"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#141413]/20 bg-white px-7 py-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#141413] transition-colors hover:border-[#9A6B3E] hover:text-[#9A6B3E]"
-                >
-                  Socials &amp; Contact
-                </a>
-              </div>
-            </div>
-
-            {/* Right: Curtain-Wipe Standalone Portrait with Scroll Parallax */}
-            <div className="lg:col-span-5">
-              <motion.div
-                style={{ y: portraitY }}
-                className="relative mx-auto max-w-md"
-              >
-                {/* Offset decorative bronze architectural frame */}
-                <div
-                  aria-hidden="true"
-                  className="absolute -top-3.5 -right-3.5 bottom-4 left-4 border border-[#9A6B3E]/40"
-                />
-                <motion.div
-                  initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
-                  animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-                  transition={{ duration: 1.0, delay: 0.15, ease: [0.76, 0, 0.24, 1] }}
-                  className="relative bg-white p-3.5 shadow-[0_34px_90px_rgba(20,20,19,0.14)] border border-[#141413]/10"
-                >
-                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#F1EFE7]">
-                    <motion.div
-                      initial={{ scale: 1.12 }}
-                      animate={{ scale: 1 }}
-                      transition={{ duration: 1.2, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                      className="h-full w-full"
-                    >
-                      <Image
-                        src={clientProfile.heroPortrait}
-                        alt={clientProfile.fullName}
-                        fill
-                        priority
-                        sizes="(max-width: 1024px) 92vw, 440px"
-                        className="object-cover"
-                      />
-                    </motion.div>
-                  </div>
-                  <div className="mt-3 flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.22em] text-[#8C8A83]">
-                    <span>Portrait · {clientProfile.cities}</span>
-                    <span className="text-[#9A6B3E]">01</span>
-                  </div>
-                </motion.div>
-              </motion.div>
-            </div>
-          </div>
-        </section>
-
-        {/* =====================================================================
-            ARCHIVAL MARQUEE RIBBON
-           ===================================================================== */}
+        {/* Archival Marquee Strip */}
         <div className="overflow-hidden border-y border-[var(--hairline)] bg-[#141413] py-4 text-[#F9F8F4] select-none">
           <motion.div
             className="flex w-max whitespace-nowrap will-change-transform"
@@ -237,28 +138,23 @@ export default function MonographHomePage() {
           </motion.div>
         </div>
 
-        {/* =====================================================================
-            02. KINETIC SCROLL-ILLUMINATED MANIFESTO & VENTURES
-           ===================================================================== */}
+        {/* 02. WORD-BY-WORD SCROLL-ILLUMINATED MANIFESTO */}
         <ScrollManifesto
           lead={clientProfile.manifestoLead}
           paragraphs={clientProfile.manifestoBody}
           ventures={clientProfile.ventures}
         />
 
-        {/* =====================================================================
-            03. SWEEPING RIGHT-TO-LEFT GALLERY WALL + FULL-SCREEN LIGHTBOX
-           ===================================================================== */}
+        {/* 03. PINNED FULL-BLEED EXHIBITION TAKEOVER WITH SCRUBBING POSTER TEXT */}
+        <ExhibitionPortal />
+
+        {/* 04. SWEEPING RIGHT-TO-LEFT STAGGERED GALLERY WALL + FULL-SCREEN LIGHTBOX */}
         <ScrollPhotoDeck plates={clientProfile.photoDeck} />
 
-        {/* =====================================================================
-            04. INTERACTIVE "WHAT I DO" WORLDS INDEX
-           ===================================================================== */}
+        {/* 05. INTERACTIVE "WHAT I DO" WORLDS INDEX */}
         <WorldsIndex worlds={clientProfile.worlds} />
 
-        {/* =====================================================================
-            05. DARK ESPRESSO COLLECTOR'S FINALE — SOCIALS & PRIVATE INQUIRIES
-           ===================================================================== */}
+        {/* 06. DARK ESPRESSO COLLECTOR'S FINALE — SOCIALS & PRIVATE INQUIRIES */}
         <section
           id="connect"
           className="relative overflow-hidden bg-[#121210] py-28 text-[#F9F8F4] sm:py-36"
@@ -301,7 +197,6 @@ export default function MonographHomePage() {
               </div>
             </div>
 
-            {/* Oversized High-Contrast Social Directory */}
             <div className="divide-y divide-white/12 border-y border-white/12">
               {clientProfile.socials.map((s) => (
                 <a
@@ -331,9 +226,6 @@ export default function MonographHomePage() {
         </section>
       </main>
 
-      {/* =====================================================================
-          QUIET ARCHIVAL FOOTER
-         ===================================================================== */}
       <footer className="border-t border-white/10 bg-[#121210] py-10 text-white/45">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <span>
