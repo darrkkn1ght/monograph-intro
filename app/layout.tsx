@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, Anton, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { clientProfile } from "@/data/profile";
 import GalleryEntrance from "@/components/GalleryEntrance";
+import MonographCursor from "@/components/MonographCursor";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-display",
@@ -50,6 +51,7 @@ export default function RootLayout({
       <body className={`${bricolage.variable} ${anton.variable} ${dmSans.variable} min-h-screen antialiased`}>
         <div id="monograph-shield" aria-hidden="true" />
         <GalleryEntrance />
+        <MonographCursor />
         {children}
       </body>
     </html>
