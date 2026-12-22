@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f9f8f4;
+  --surface: #ffffff;
+  --surface-warm: #f1efe7;
+  --ink: #141413;
+  --ink-muted: #5e5d58;
+  --ink-subtle: #8c8a83;
+  --bronze: #9a6b3e;
+  --bronze-soft: rgba(154, 107, 62, 0.12);
+  --hairline: rgba(20, 20, 19, 0.11);
+  --hairline-strong: rgba(20, 20, 19, 0.22);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    max-width: 100vw;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Synchronous pre-paint alabaster veil — zero hero flash */
+  #monograph-shield {
+    display: none;
+  }
+
+  html[data-monograph-intro="active"] #monograph-shield {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background-color: #f9f8f4;
+    pointer-events: all;
+  }
+
+  ::selection {
+    background-color: rgba(154, 107, 62, 0.2);
+    color: var(--ink);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.font-poster {
+  font-family: var(--font-poster), Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* Subtle archival cotton paper grain */
+.paper-grain {
+  background-image: radial-gradient(rgba(20, 20, 19, 0.04) 0.75px, transparent 0.75px);
+  background-size: 20px 20px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 19, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bronze);
+}
